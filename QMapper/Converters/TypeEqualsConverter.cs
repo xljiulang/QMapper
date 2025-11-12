@@ -5,7 +5,7 @@ namespace QMapper
     /// <summary>
     /// 两类型一样直接返回源值
     /// </summary>
-    class TypeEqualsConverter : Converter
+    sealed class TypeEqualsConverter : Converter
     {
         /// <summary>
         /// 执行转换

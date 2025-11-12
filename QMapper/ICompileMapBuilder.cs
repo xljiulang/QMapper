@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 
 namespace QMapper
@@ -7,7 +8,7 @@ namespace QMapper
     /// 定义编译型映射创建者接口
     /// </summary>
     /// <typeparam name="TSource"></typeparam>
-    public interface ICompileMapBuilder<TSource> where TSource : class
+    public interface ICompileMapBuilder<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TSource> where TSource : class
     {
         /// <summary>
         /// 忽略映射的字段
@@ -15,7 +16,7 @@ namespace QMapper
         /// <typeparam name="TKey"></typeparam>
         /// <param name="ignoreKey">忽略的字段</param>
         /// <returns></returns>
-        ICompileMapBuilder<TSource> Ignore<TKey>(Expression<Func<TSource, TKey>> ignoreKey);
+        ICompileMapBuilder<TSource> Ignore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TKey>(Expression<Func<TSource, TKey>> ignoreKey);
 
         /// <summary>
         /// 忽略映射的字段
@@ -30,6 +31,6 @@ namespace QMapper
         /// </summary>
         /// <typeparam name="TTarget">目标类型</typeparam>
         /// <returns></returns>
-        IMapper<TSource, TTarget> Compile<TTarget>() where TTarget : class;
+        IMapper<TSource, TTarget> Compile<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>() where TTarget : class;
     }
 }

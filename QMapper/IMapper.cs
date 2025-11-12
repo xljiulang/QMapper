@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace QMapper
 {
@@ -7,7 +8,7 @@ namespace QMapper
     /// </summary>
     /// <typeparam name="TSource">源类型</typeparam>
     /// <typeparam name="TTarget">目标类型</typeparam>
-    public interface IMapper<TSource, TTarget>
+    public interface IMapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TSource, [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>
         where TSource : class
         where TTarget : class
     {

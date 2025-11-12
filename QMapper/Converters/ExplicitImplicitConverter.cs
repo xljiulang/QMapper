@@ -6,7 +6,7 @@ namespace QMapper
     /// <summary>
     /// 显式或隐式转换
     /// </summary>
-    class ExplicitImplicitConverter : Converter
+    sealed class ExplicitImplicitConverter : Converter
     {
         /// <summary>
         /// 执行转换

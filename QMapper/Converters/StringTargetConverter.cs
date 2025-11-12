@@ -7,7 +7,7 @@ namespace QMapper
     /// <summary>
     /// 目标为string的转换器
     /// </summary>
-    class StringTargetConverter : Converter
+    sealed class StringTargetConverter : Converter
     {
         /// <summary>
         /// 执行转换

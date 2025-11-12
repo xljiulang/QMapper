@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -10,7 +11,7 @@ namespace QMapper
     /// 映射创建者
     /// </summary>
     /// <typeparam name="TSource"></typeparam>
-    class MapBuilder<TSource> : ICompileMapBuilder<TSource>, IDynamicMapBuilder<TSource> where TSource : class
+    class MapBuilder<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TSource> : ICompileMapBuilder<TSource>, IDynamicMapBuilder<TSource> where TSource : class
     {
         /// <summary>
         /// 数据源
@@ -78,7 +79,7 @@ namespace QMapper
         /// <typeparam name="TKey"></typeparam>
         /// <param name="ignoreKey">忽略的字段</param>
         /// <returns></returns>
-        ICompileMapBuilder<TSource> ICompileMapBuilder<TSource>.Ignore<TKey>(Expression<Func<TSource, TKey>> ignoreKey)
+        ICompileMapBuilder<TSource> ICompileMapBuilder<TSource>.Ignore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TKey>(Expression<Func<TSource, TKey>> ignoreKey)
         {
             this.Ignore<TKey>(ignoreKey);
             return this;
@@ -101,7 +102,7 @@ namespace QMapper
         /// <typeparam name="TKey"></typeparam>
         /// <param name="ignoreKey">忽略的字段</param>
         /// <returns></returns>
-        IDynamicMapBuilder<TSource> IDynamicMapBuilder<TSource>.Ignore<TKey>(Expression<Func<TSource, TKey>> ignoreKey)
+        IDynamicMapBuilder<TSource> IDynamicMapBuilder<TSource>.Ignore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TKey>(Expression<Func<TSource, TKey>> ignoreKey)
         {
             this.Ignore<TKey>(ignoreKey);
             return this;
@@ -124,7 +125,7 @@ namespace QMapper
         /// <typeparam name="TKey"></typeparam>
         /// <param name="ignoreKey">忽略的字段</param>
         /// <exception cref="ArgumentNullException"></exception>        
-        private void Ignore<TKey>(Expression<Func<TSource, TKey>> ignoreKey)
+        private void Ignore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TKey>(Expression<Func<TSource, TKey>> ignoreKey)
         {
             if (ignoreKey == null)
             {
@@ -160,7 +161,7 @@ namespace QMapper
         /// </summary>
         /// <typeparam name="TTarget">目标类型</typeparam>
         /// <returns></returns>
-        public IMapper<TSource, TTarget> Compile<TTarget>() where TTarget : class
+        public IMapper<TSource, TTarget> Compile<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>() where TTarget : class
         {
             try
             {
@@ -185,7 +186,7 @@ namespace QMapper
         /// </summary>
         /// <typeparam name="TTarget">TTarget</typeparam>     
         /// <returns></returns>
-        public TTarget To<TTarget>() where TTarget : class, new()
+        public TTarget To<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>() where TTarget : class, new()
         {
             return this.To(new TTarget());
         }
@@ -196,7 +197,7 @@ namespace QMapper
         /// <typeparam name="TTarget"></typeparam>
         /// <param name="target">目标对象</param>
         /// <returns></returns>
-        public TTarget To<TTarget>(TTarget target) where TTarget : class
+        public TTarget To<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>(TTarget target) where TTarget : class
         {
             try
             {
@@ -220,7 +221,7 @@ namespace QMapper
         /// 表示对象映射
         /// </summary>
         /// <typeparam name="TTarget">目标类型</typeparam>
-        private class Mapper<TTarget> : IMapper<TSource, TTarget> where TTarget : class
+        private class Mapper<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget> : IMapper<TSource, TTarget> where TTarget : class
         {
             /// <summary>
             /// 所有映射属性

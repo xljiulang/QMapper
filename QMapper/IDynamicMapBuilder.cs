@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 
 namespace QMapper
@@ -7,7 +8,7 @@ namespace QMapper
     /// 定义动态映射创建者接口
     /// </summary>
     /// <typeparam name="TSource"></typeparam>
-    public interface IDynamicMapBuilder<TSource> where TSource : class
+    public interface IDynamicMapBuilder<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TSource> where TSource : class
     {
         /// <summary>
         /// 忽略映射的字段
@@ -15,7 +16,7 @@ namespace QMapper
         /// <typeparam name="TKey"></typeparam>
         /// <param name="ignoreKey">忽略的字段</param>
         /// <returns></returns>
-        IDynamicMapBuilder<TSource> Ignore<TKey>(Expression<Func<TSource, TKey>> ignoreKey);
+        IDynamicMapBuilder<TSource> Ignore<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TKey>(Expression<Func<TSource, TKey>> ignoreKey);
 
         /// <summary>
         /// 忽略映射的字段
@@ -29,7 +30,7 @@ namespace QMapper
         /// </summary>
         /// <typeparam name="TTarget">目标类型</typeparam>     
         /// <returns></returns>
-        TTarget To<TTarget>() where TTarget : class, new();
+        TTarget To<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>() where TTarget : class, new();
 
         /// <summary>
         /// 映射到目标对象     
@@ -37,6 +38,6 @@ namespace QMapper
         /// <typeparam name="TTarget">目标类型</typeparam>
         /// <param name="target">目标对象</param>
         /// <returns></returns>
-        TTarget To<TTarget>(TTarget target) where TTarget : class;
+        TTarget To<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.All)] TTarget>(TTarget target) where TTarget : class;
     }
 }

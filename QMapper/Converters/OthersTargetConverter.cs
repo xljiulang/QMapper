@@ -6,7 +6,7 @@ namespace QMapper
     /// <summary>
     /// 提供一些常见类型的转换
     /// </summary>
-    class OthersTargetConverter : Converter
+    sealed class OthersTargetConverter : Converter
     {
         /// <summary>
         /// 执行转换

@@ -6,7 +6,7 @@ namespace QMapper
     /// <summary>
     /// 目标为枚举类型的转换器
     /// </summary>
-    class EnumTargetConverter : Converter
+    sealed class EnumTargetConverter : Converter
     {
         /// <summary>
         /// 执行转换

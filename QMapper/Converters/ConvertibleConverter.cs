@@ -6,7 +6,7 @@ namespace QMapper
     /// <summary>
     /// 提供Convertible类型之间转换
     /// </summary>
-    class ConvertibleConverter : Converter
+    sealed class ConvertibleConverter : Converter
     {
         /// <summary>
         /// 执行转换
@@ -28,7 +28,7 @@ namespace QMapper
             var thenValue = this.CallConvertMethod(nameof(ConverToConvertible), context);
             return context.IfValueNotNullThen(thenValue);
         }
-        
+
         /// <summary>
         /// 将IConvertible转换为IConvertible类型
         /// </summary>
@@ -36,7 +36,7 @@ namespace QMapper
         /// <param name="targetNonNullableType"></param>
         /// <returns></returns>
         private static object ConverToConvertible(IConvertible value, Type targetNonNullableType)
-        { 
+        {
             return value.ToType(targetNonNullableType, null);
         }
     }

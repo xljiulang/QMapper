@@ -6,7 +6,7 @@ namespace QMapper
     /// <summary>
     /// 不支持的转换器
     /// </summary>
-    class NotSupportedConverter : Converter
+    sealed class NotSupportedConverter : Converter
     {
         /// <summary>
         /// 执行转换
